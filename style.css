@@ -1,0 +1,404 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: #2d5016;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  background: #4CAF50;
+  color: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.puzzle-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Upload Section */
+.upload-section {
+  background: white;
+  border: 2px solid #4CAF50;
+  border-radius: 5px;
+  padding: 30px;
+  text-align: center;
+}
+
+.upload-area {
+  padding: 20px;
+}
+
+.upload-area h3 {
+  color: #2d5016;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.file-input {
+  display: none;
+}
+
+/* Difficulty Section */
+.difficulty-section {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.difficulty-section h3 {
+  color: #2d5016;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.difficulty-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 24px;
+  border: 2px solid #4CAF50;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: white;
+  color: #2d5016;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #f1f8e9;
+  transform: translateY(-1px);
+}
+
+.btn--upload {
+  background: #4CAF50;
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+}
+
+.btn--upload:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+.btn--primary:hover {
+  background: #45a049;
+}
+
+.btn--secondary.selected {
+  background: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+/* Game Section */
+.game-section {
+  background: white;
+  border: 2px solid #4CAF50;
+  border-radius: 5px;
+  padding: 20px;
+}
+
+.game-info {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+/* Main puzzle layout with partition */
+.puzzle-area {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  align-items: flex-start;
+  min-height: 500px;
+  width: 100%;
+}
+
+/* Preview section */
+.preview-section {
+  flex: 0 0 300px;
+  max-width: 300px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  background: #f1f8e9;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.preview-section h4 {
+  margin-bottom: 15px;
+  color: #2d5016;
+  font-size: 1.1rem;
+  text-align: center;
+  background: #4CAF50;
+  color: white;
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.preview-container {
+  border: 2px solid #4CAF50;
+  border-radius: 5px;
+  background: white;
+  margin-bottom: 15px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-container img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+/* Partition/Divider */
+.partition {
+  width: 4px;
+  background: linear-gradient(to bottom, #4CAF50, #2d5016, #4CAF50);
+  margin: 0 20px;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+/* Canvas container */
+.canvas-container {
+  flex: 1;
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  background: #f1f8e9;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.canvas-container h4 {
+  margin-bottom: 15px;
+  color: white;
+  background: #4CAF50;
+  padding: 8px;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.canvas-container canvas {
+  flex: 1;
+  border: 2px solid #4CAF50;
+  border-radius: 5px;
+  background: white;
+  cursor: grab;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+#puzzleCanvas:active {
+  cursor: grabbing;
+}
+
+/* Timer section */
+.timer-section {
+  background: #4CAF50;
+  color: white;
+  padding: 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.timer-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.timer-item span:last-child {
+  font-size: 1.6rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 15px;
+  border-radius: 5px;
+  min-width: 80px;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.info-display {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+  text-align: center;
+  border: 2px solid #4CAF50;
+}
+
+.info-display strong {
+  color: #2d5016;
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.info-display .remaining-count {
+  font-size: 2rem;
+  color: #4CAF50;
+  font-weight: bold;
+  display: block;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(76, 175, 80, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  border: 3px solid #4CAF50;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal-content h2 {
+  color: #4CAF50;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.modal-content p {
+  margin-bottom: 15px;
+  color: #2d5016;
+  font-size: 1.1rem;
+}
+
+.modal-content .btn {
+  margin-top: 25px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .puzzle-area {
+    flex-direction: column;
+    min-height: auto;
+    gap: 20px;
+  }
+  
+  .preview-section {
+    flex: none;
+    max-width: 100%;
+    min-width: 100%;
+    height: auto;
+    order: 1;
+  }
+  
+  .partition {
+    width: 100%;
+    height: 4px;
+    margin: 10px 0;
+    background: linear-gradient(to right, #4CAF50, #2d5016, #4CAF50);
+  }
+  
+  .canvas-container {
+    order: 3;
+    min-width: 100%;
+  }
+  
+  .timer-section {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .game-section {
+    padding: 15px;
+  }
+  
+  header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .difficulty-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .difficulty-buttons .btn {
+    width: 200px;
+  }
+  
+  .modal-content {
+    padding: 25px;
+  }
+  
+  .timer-section {
+    padding: 15px;
+    font-size: 1rem;
+  }
+  
+  .btn--upload {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}

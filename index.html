@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigsaw Puzzle Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jigsaw Puzzle Maker</h1>
+        </header>
+
+        <main class="puzzle-container">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area">
+                    <h3>Upload Your Image</h3>
+                    <button class="btn btn--upload" onclick="document.getElementById('imageInput').click()">
+                        Choose Image File
+                    </button>
+                    <input type="file" id="imageInput" accept="image/*" class="file-input" style="display: none;">
+                </div>
+                
+                <!-- Difficulty Selection -->
+                <div class="difficulty-section" id="difficultySection" style="display: none;">
+                    <h3>Select Difficulty Level</h3>
+                    <div class="difficulty-buttons">
+                        <button class="btn btn--secondary difficulty-btn" data-pieces="5">Easy (5 pieces)</button>
+                        <button class="btn btn--secondary difficulty-btn" data-pieces="20">Medium (20 pieces)</button>
+                        <button class="btn btn--secondary difficulty-btn" data-pieces="40">Hard (40 pieces)</button>
+                        <button class="btn btn--secondary difficulty-btn" data-pieces="80">Expert (80 pieces)</button>
+                        <button class="btn btn--secondary difficulty-btn" data-pieces="100">Master (100 pieces)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Section -->
+            <section class="game-section" id="gameSection" style="display: none;">
+                <!-- Reset Button -->
+                <div class="game-info">
+                    <button class="btn btn--primary" id="resetBtn">Reset Game</button>
+                </div>
+
+                <!-- Main Puzzle Area - Side by Side with Partition -->
+                <div class="puzzle-area">
+                    <!-- Preview Section (Left) -->
+                    <div class="preview-section">
+                        <h4>Original Image</h4>
+                        <div class="preview-container">
+                            <img id="previewImage" src="" alt="Preview">
+                        </div>
+                        <div class="info-display">
+                            <strong>Remaining Pieces:</strong>
+                            <span class="remaining-count" id="remainingPieces">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Partition/Divider -->
+                    <div class="partition"></div>
+
+                    <!-- Game Canvas (Right) -->
+                    <div class="canvas-container">
+                        <h4>Puzzle Area</h4>
+                        <canvas id="puzzleCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Timer Section - Below -->
+                <div class="timer-section">
+                    <div class="timer-item">
+                        <span>⏱ Time Elapsed:</span>
+                        <span id="timer">00:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Modal -->
+            <div class="modal" id="successModal" style="display: none;">
+                <div class="modal-content">
+                    <h2>🎉 Congratulations!</h2>
+                    <p><strong>You completed the puzzle!</strong></p>
+                    <p><strong>Time: <span id="finalTime">00:00</span></strong></p>
+                    <button class="btn btn--primary" id="playAgainBtn">Play Again</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="../q6/script.js"></script>
+</body>
+</html>
